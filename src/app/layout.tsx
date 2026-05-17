@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/sidebar/Sidebar";
+import { SidebarDrawer } from "@/components/sidebar/SidebarDrawer";
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
@@ -29,8 +29,7 @@ export default function RootLayout({
       className={`h-full ${jetbrainsMono.variable} ${spaceGrotesk.variable}`}
     >
       <body className="flex h-screen overflow-hidden bg-bg-base text-text-primary antialiased">
-        <Sidebar />
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <SidebarDrawer>{children}</SidebarDrawer>
       </body>
     </html>
   );

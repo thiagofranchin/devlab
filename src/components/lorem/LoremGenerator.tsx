@@ -194,7 +194,7 @@ export function LoremGenerator() {
   const maxCount = outputType === "words" ? 500 : 30;
 
   return (
-    <div className="p-8 max-w-5xl">
+    <div className="p-4 sm:p-8 max-w-5xl">
       {/* Header */}
       <motion.div
         className="mb-8"
@@ -216,11 +216,11 @@ export function LoremGenerator() {
         </p>
       </motion.div>
 
-      {/* Two-column layout: controls left, preview right */}
-      <div className="flex gap-6">
+      {/* Layout: controls left on desktop, stacked on mobile */}
+      <div className="flex flex-col md:flex-row gap-6">
         {/* Controls panel */}
         <motion.aside
-          className="w-56 shrink-0 flex flex-col gap-5"
+          className="w-full md:w-56 md:shrink-0 flex flex-col gap-5"
           initial={{ opacity: 0, x: -16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.1, duration: 0.35, ease: "easeOut" as const }}
@@ -363,7 +363,7 @@ export function LoremGenerator() {
             </div>
 
             {/* Content */}
-            <div className="p-6 overflow-y-auto max-h-[600px]">
+            <div className="p-6 overflow-y-auto max-h-80 md:max-h-150">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={content.key}

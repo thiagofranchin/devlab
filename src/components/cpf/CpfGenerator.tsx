@@ -65,7 +65,7 @@ export function CpfGenerator() {
   }
 
   return (
-    <div className="p-8 max-w-4xl">
+    <div className="p-4 sm:p-8 max-w-4xl">
       {/* Header */}
       <motion.div
         className="mb-8"
@@ -148,7 +148,8 @@ export function CpfGenerator() {
             transition={{ duration: 0.3 }}
             className="bg-bg-surface border border-border rounded-lg overflow-hidden"
           >
-            <div className="grid grid-cols-[2rem_1fr_1fr_6rem] border-b border-border">
+            {/* Desktop header */}
+            <div className="hidden sm:grid grid-cols-[2rem_1fr_1fr_6rem] border-b border-border">
               <div className="px-3 py-2.5 font-mono text-xs text-text-dim">#</div>
               <div className="px-3 py-2.5 font-mono text-xs text-text-dim uppercase tracking-wider">Formatado</div>
               <div className="px-3 py-2.5 font-mono text-xs text-text-dim uppercase tracking-wider">Sem formatação</div>
@@ -166,27 +167,46 @@ export function CpfGenerator() {
                     hidden: { opacity: 0, x: -8 },
                     show: { opacity: 1, x: 0, transition: { duration: 0.25 } },
                   }}
-                  className="grid grid-cols-[2rem_1fr_1fr_6rem] border-b border-border last:border-b-0 hover:bg-bg-elevated transition-colors group"
+                  className="border-b border-border last:border-b-0 hover:bg-bg-elevated transition-colors group"
                 >
-                  <div className="px-3 py-3 font-mono text-xs text-text-dim self-center">
-                    {i + 1}
-                  </div>
-                  <div className="px-3 py-3 font-mono text-sm text-accent self-center">
-                    {cpf.formatted}
-                  </div>
-                  <div className="px-3 py-3 font-mono text-sm text-text-muted self-center">
-                    {cpf.raw}
-                  </div>
-                  <div className="px-3 py-3 self-center text-right">
+                  {/* Mobile layout */}
+                  <div className="sm:hidden flex items-center justify-between px-3 py-3">
+                    <div>
+                      <div className="font-mono text-sm text-accent">{cpf.formatted}</div>
+                      <div className="font-mono text-xs text-text-dim mt-0.5">{cpf.raw}</div>
+                    </div>
                     <button
                       onClick={() => handleCopy(cpf.raw, cpf.id)}
-                      className="font-mono text-xs px-2 py-1 rounded border border-border text-text-dim hover:border-accent hover:text-accent transition-all opacity-0 group-hover:opacity-100 inline-flex items-center gap-1"
+                      className="font-mono text-xs px-2 py-1 rounded border border-border text-text-dim hover:border-accent hover:text-accent transition-all inline-flex items-center gap-1 shrink-0"
                     >
                       {copiedId === cpf.id
                         ? <><Check size={11} className="text-accent" /> OK</>
                         : <><Copy size={11} /> Copiar</>
                       }
                     </button>
+                  </div>
+                  {/* Desktop layout */}
+                  <div className="hidden sm:grid grid-cols-[2rem_1fr_1fr_6rem]">
+                    <div className="px-3 py-3 font-mono text-xs text-text-dim self-center">
+                      {i + 1}
+                    </div>
+                    <div className="px-3 py-3 font-mono text-sm text-accent self-center">
+                      {cpf.formatted}
+                    </div>
+                    <div className="px-3 py-3 font-mono text-sm text-text-muted self-center">
+                      {cpf.raw}
+                    </div>
+                    <div className="px-3 py-3 self-center text-right">
+                      <button
+                        onClick={() => handleCopy(cpf.raw, cpf.id)}
+                        className="font-mono text-xs px-2 py-1 rounded border border-border text-text-dim hover:border-accent hover:text-accent transition-all opacity-0 group-hover:opacity-100 inline-flex items-center gap-1"
+                      >
+                        {copiedId === cpf.id
+                          ? <><Check size={11} className="text-accent" /> OK</>
+                          : <><Copy size={11} /> Copiar</>
+                        }
+                      </button>
+                    </div>
                   </div>
                 </motion.div>
               ))}

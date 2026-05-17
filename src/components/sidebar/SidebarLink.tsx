@@ -8,12 +8,14 @@ interface SidebarLinkProps {
   label: string;
   icon: React.ReactNode;
   isActive: boolean;
+  onClose?: () => void;
 }
 
-export function SidebarLink({ href, label, icon, isActive }: SidebarLinkProps) {
+export function SidebarLink({ href, label, icon, isActive, onClose }: SidebarLinkProps) {
   return (
     <Link
       href={href}
+      onClick={onClose}
       className={`
         relative flex items-center gap-3 px-3 py-2 rounded-md text-sm mx-2
         transition-colors duration-150

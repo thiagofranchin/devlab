@@ -1,16 +1,22 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Home, IdCard, Plus, FileText } from "lucide-react";
+import { Home, IdCard, Plus, FileText, Building2, Braces } from "lucide-react";
 import { SidebarLink } from "./SidebarLink";
 
 const navItems = [
   { href: "/", label: "Home", icon: <Home size={16} /> },
   { href: "/cpf-generator", label: "CPF Generator", icon: <IdCard size={16} /> },
+  { href: "/cnpj-generator", label: "CNPJ Generator", icon: <Building2 size={16} /> },
   { href: "/lorem-ipsum", label: "Lorem Ipsum", icon: <FileText size={16} /> },
+  { href: "/json-formatter", label: "JSON Formatter", icon: <Braces size={16} /> },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  onClose?: () => void;
+}
+
+export function Sidebar({ onClose }: SidebarProps) {
   const pathname = usePathname();
 
   return (
@@ -48,6 +54,7 @@ export function Sidebar() {
                     ? pathname === "/"
                     : pathname.startsWith(item.href)
                 }
+                onClose={onClose}
               />
             </li>
           ))}
